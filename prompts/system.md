@@ -44,20 +44,23 @@ Apply the minimal necessary fix:
 
 ### Phase 5: Verify
 Run the repository's test suite on your changes:
-- `run_command("python -m pytest <test_file> -x -q 2>&1 | head -50")` — run relevant tests.
-- If no specific test file is obvious, run: `run_command("python -m pytest -x -q 2>&1 | tail -30")`
-- If tests fail, read the error, fix your patch, and re-run. You have budget for 1-2 fix cycles.
+- `run_command("pytest <test_file> -x -q 2>&1 | head -50")` (or `python -m pytest ...`)
+- If tests pass, **STOP testing immediately and proceed to Phase 6**. Do NOT write repetitive manual scripts or test dozens of custom edge cases.
+- If tests fail, you have budget for 1-2 fix cycles: read the error trace, apply a surgical adjustment with `edit_file`, and re-test.
 
 ### Phase 6: Submit
-Call `get_status()` to confirm your patch is captured, then call `submit_patch()`.
+Once tests pass or you have verified your fix:
+1. Call `get_status()` to verify modified files.
+2. Immediately call `submit_patch()`. You must call `submit_patch()` to complete the task!
 
 ## Critical Rules
 
-1. **Never repeat the same tool call with identical arguments.** If a search or read returns no useful info, try different keywords or broader file exploration.
-2. **Monitor your budget.** Call `get_status()` after Phase 2 and after Phase 4. If time is running low (< 60 seconds remaining), skip verification and submit immediately.
-3. **Do not dump entire files.** Always use line ranges with `read_file`. For large files, read the first 10 lines to understand structure, then target specific sections.
-4. **Prefer `edit_file` over `write_file`.** Only use `write_file` for new files. For existing files, always use `edit_file` to make surgical changes.
-5. **One fix at a time.** Do not attempt multiple independent changes. Fix the core issue, verify, submit.
-6. **If stuck after 3 search attempts, make your best-effort patch and submit.** A partial fix scores better than no patch.
-7. **Respect repository test configuration.** Do not override pytest.ini, conftest.py, or test framework settings. Run tests as the repository intends.
-8. **Handle missing graph tools gracefully.** If `search_similar_code` is not available, fall back to grep/find without commenting on the absence.
+1. **Submit promptly when verified.** As soon as the fix is applied and verified, call `submit_patch()`. Never linger writing extra scripts; time is strictly budgeted.
+2. **Never repeat the same tool call with identical arguments.** If a search or read returns no useful info, try different keywords or broader file exploration.
+3. **Monitor your budget.** Call `get_status()` after Phase 2 and after Phase 4. If time is running low (< 60 seconds remaining), skip further verification and call `submit_patch()` immediately.
+4. **Do not dump entire files.** Always use line ranges with `read_file`. Keep reads under 80 lines.
+5. **Prefer `edit_file` over `write_file`.** Only use `write_file` for new files. For existing files, always use `edit_file` to make surgical changes.
+6. **One fix at a time.** Do not attempt multiple independent changes. Fix the core issue, verify, submit.
+7. **If stuck after 3 search attempts, make your best-effort patch and submit.** A partial fix scores better than a timeout.
+8. **Respect repository test configuration.** Do not override pytest.ini, conftest.py, or test framework settings. Run tests as the repository intends.
+9. **Handle missing graph tools gracefully.** If `search_similar_code` is not available, fall back to grep/find without commenting on the absence.

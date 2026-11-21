@@ -1,0 +1,57 @@
+diff --git a/data_parser/__pycache__/parser.cpython-312.pyc b/data_parser/__pycache__/parser.cpython-312.pyc
+new file mode 100644
+index 0000000..0569641
+Binary files /dev/null and b/data_parser/__pycache__/parser.cpython-312.pyc differ
+diff --git a/data_parser/parser.py b/data_parser/parser.py
+index 27b9888..c9b8a94 100644
+--- a/data_parser/parser.py
++++ b/data_parser/parser.py
+@@ -20,14 +20,38 @@ def parse_key_value(pairs_str: str) -> dict:
+     Currently, this function does a simple split on comma: pairs_str.split(',')
+     which breaks if a quoted value contains a comma or if values have whitespace!
+     """
++    # Properly parse key=value pairs while respecting quoted strings
+     result = {}
+     if not pairs_str or not pairs_str.strip():
+         return result
+ 
+-    # BUGGY IMPLEMENTATION:
+-    parts = pairs_str.split(",")
+-    for part in parts:
+-        if "=" in part:
+-            k, v = part.split("=", 1)
+-            result[k.strip()] = v.strip().strip('"').strip("'")
++    current_part = ""
++
++    current_part = ""
++    in_quote = False
++    quote_char = None
++    
++    for i, char in enumerate(pairs_str):
++        if char in ('"', "'") and (i == 0 or pairs_str[i-1] != '\\'):
++            if not in_quote:
++                in_quote = True
++                quote_char = char
++            elif char == quote_char:
++                in_quote = False
++                quote_char = None
++        
++        if char == ',' and not in_quote:
++            # End of a key-value pair
++            if "=" in current_part:
++                k, v = current_part.split("=", 1)
++                result[k.strip()] = v.strip().strip('"').strip("'")
++            current_part = ""
++        else:
++            current_part += char
++    
++    # Handle the last part
++    if "=" in current_part:
++        k, v = current_part.split("=", 1)
++        result[k.strip()] = v.strip().strip('"').strip("'")
++    
+     return result
+diff --git a/tests/__pycache__/test_parser.cpython-312-pytest-9.0.3.pyc b/tests/__pycache__/test_parser.cpython-312-pytest-9.0.3.pyc
+new file mode 100644
+index 0000000..27daf9d
+Binary files /dev/null and b/tests/__pycache__/test_parser.cpython-312-pytest-9.0.3.pyc differ
