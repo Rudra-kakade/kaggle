@@ -1,0 +1,6 @@
+evaluation:
+  max_time_minutes: 5
+  max_tool_calls: 28
+  max_turns: 45
+  timeout_seconds: 120
+  verification_timeout_seconds: 120

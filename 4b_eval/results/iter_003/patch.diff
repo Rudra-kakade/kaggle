@@ -1,0 +1,56 @@
+diff --git a/src/order_processor.py b/src/order_processor.py
+index a0e6b08..d66c474 100644
+--- a/src/order_processor.py
++++ b/src/order_processor.py
+@@ -27,17 +27,27 @@ def process_order(
+         qty = item["quantity"]
+         item_discount = float(item.get("discount_pct", 0.0))
+ 
++        if unit_price < 0:
++            raise ValueError("unit_price_cents must be non-negative")
++        if qty < 0:
++            raise ValueError("quantity must be non-negative")
++
+         raw_subtotal_cents += unit_price * qty
+ 
+         effective_discount = item_discount + (coupon_pct / 100.0)
++        # Cap discount at 100% to prevent negative totals
++        if effective_discount > 100.0:
++            effective_discount = 100.0
+         line_total = calculate_line_total(unit_price, qty, discount_pct=effective_discount)
+ 
+         discounted_subtotal_cents += line_total
+ 
+-        item["line_total_cents"] = line_total
+-        processed_items.append(item)
++        # Don't mutate input items - create a copy with line_total
++        processed_item = dict(item)
++        processed_item["line_total_cents"] = line_total
++        processed_items.append(processed_item)
+ 
+-    tax_cents = calculate_tax(raw_subtotal_cents, tax_rate_pct)
++    tax_cents = calculate_tax(discounted_subtotal_cents, tax_rate_pct)
+     total_cents = discounted_subtotal_cents + tax_cents
+ 
+     return {
+diff --git a/src/pricing.py b/src/pricing.py
+index 81c05ff..c893d3e 100644
+--- a/src/pricing.py
++++ b/src/pricing.py
+@@ -16,8 +16,15 @@ def calculate_line_total(
+     Returns:
+         Discounted line total rounded to the nearest cent.
+     """
++    if unit_price_cents < 0:
++        raise ValueError("unit_price_cents must be non-negative")
++    if quantity < 0:
++        raise ValueError("quantity must be non-negative")
++    if discount_pct < 0 or discount_pct > 100.0:
++        raise ValueError("discount_pct must be between 0 and 100")
++    
+     raw_total = unit_price_cents * quantity
+-    discount_cents = int(raw_total * discount_pct)
++    discount_cents = round(raw_total * discount_pct / 100.0)
+     return raw_total - discount_cents
+ 
+ 

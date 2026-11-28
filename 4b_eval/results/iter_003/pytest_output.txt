@@ -1,0 +1,20 @@
+....FFF                                                                  [100%]Running teardown with pytest sessionfinish...
+
+================================== FAILURES ===================================
+___________________ test_process_order_with_coupon_and_tax ____________________
+tests\test_order_system.py:50: in test_process_order_with_coupon_and_tax
+    assert result["subtotal_cents"] == 2000
+E   assert 2495 == 2000
+_____________ test_process_order_combined_discount_capped_at_100 ______________
+tests\test_order_system.py:61: in test_process_order_combined_discount_capped_at_100
+    assert result["subtotal_cents"] == 0
+E   assert 197 == 0
+__________________ test_process_order_does_not_mutate_input ___________________
+tests\test_order_system.py:71: in test_process_order_does_not_mutate_input
+    assert result["items"][0]["line_total_cents"] == 1350
+E   assert 1498 == 1350
+=========================== short test summary info ===========================
+FAILED tests/test_order_system.py::test_process_order_with_coupon_and_tax - a...
+FAILED tests/test_order_system.py::test_process_order_combined_discount_capped_at_100
+FAILED tests/test_order_system.py::test_process_order_does_not_mutate_input
+3 failed, 4 passed in 0.43s

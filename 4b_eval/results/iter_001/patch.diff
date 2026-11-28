@@ -1,0 +1,65 @@
+diff --git a/src/order_processor.py b/src/order_processor.py
+index a0e6b08..a118611 100644
+--- a/src/order_processor.py
++++ b/src/order_processor.py
+@@ -27,17 +27,34 @@ def process_order(
+         qty = item["quantity"]
+         item_discount = float(item.get("discount_pct", 0.0))
+ 
++        # Validate item-level inputs
++        if unit_price < 0:
++            raise ValueError("unit_price_cents must be non-negative")
++        if qty < 0:
++            raise ValueError("quantity must be non-negative")
++        if item_discount < 0 or item_discount > 100:
++            raise ValueError("discount_pct must be between 0 and 100")
++
+         raw_subtotal_cents += unit_price * qty
+ 
+-        effective_discount = item_discount + (coupon_pct / 100.0)
++        # Cap combined discount at 100%
++        effective_discount = min(item_discount + (coupon_pct / 100.0), 100.0)
+         line_total = calculate_line_total(unit_price, qty, discount_pct=effective_discount)
+ 
+         discounted_subtotal_cents += line_total
+ 
+-        item["line_total_cents"] = line_total
+-        processed_items.append(item)
++        # Create a copy to avoid mutating input dictionaries
++        processed_item = {
++            "name": item["name"],
++            "unit_price_cents": unit_price,
++            "quantity": qty,
++            "discount_pct": item.get("discount_pct", 0.0),
++            "line_total_cents": line_total,
++        }
++        processed_items.append(processed_item)
+ 
+-    tax_cents = calculate_tax(raw_subtotal_cents, tax_rate_pct)
++    # Calculate tax on discounted subtotal (not raw subtotal)
++    tax_cents = calculate_tax(discounted_subtotal_cents, tax_rate_pct)
+     total_cents = discounted_subtotal_cents + tax_cents
+ 
+     return {
+diff --git a/src/pricing.py b/src/pricing.py
+index 81c05ff..1779863 100644
+--- a/src/pricing.py
++++ b/src/pricing.py
+@@ -16,8 +16,16 @@ def calculate_line_total(
+     Returns:
+         Discounted line total rounded to the nearest cent.
+     """
++    if unit_price_cents < 0:
++        raise ValueError("unit_price_cents must be non-negative")
++    if quantity < 0:
++        raise ValueError("quantity must be non-negative")
++    if discount_pct < 0 or discount_pct > 100:
++        raise ValueError("discount_pct must be between 0 and 100")
++    
+     raw_total = unit_price_cents * quantity
+-    discount_cents = int(raw_total * discount_pct)
++    # Calculate discount as percentage of raw total, rounded to nearest cent
++    discount_cents = round(raw_total * (discount_pct / 100.0))
+     return raw_total - discount_cents
+ 
+ 

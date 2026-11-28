@@ -1,0 +1,15 @@
+....FF.                                                                  [100%]Running teardown with pytest sessionfinish...
+
+================================== FAILURES ===================================
+___________________ test_process_order_with_coupon_and_tax ____________________
+tests\test_order_system.py:51: in test_process_order_with_coupon_and_tax
+    assert result["tax_cents"] == 200
+E   assert 250 == 200
+_____________ test_process_order_combined_discount_capped_at_100 ______________
+tests\test_order_system.py:62: in test_process_order_combined_discount_capped_at_100
+    assert result["tax_cents"] == 0
+E   assert 100 == 0
+=========================== short test summary info ===========================
+FAILED tests/test_order_system.py::test_process_order_with_coupon_and_tax - a...
+FAILED tests/test_order_system.py::test_process_order_combined_discount_capped_at_100
+2 failed, 5 passed in 0.43s

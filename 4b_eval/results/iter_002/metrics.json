@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "tests_passed": 3,
+  "tests_failed": 4,
+  "tests_total": 7,
+  "test_files_modified": false,
+  "submitted": false,
+  "turns": 8,
+  "tool_calls": 9,
+  "edit_failures": 0,
+  "elapsed_seconds": 338.04,
+  "failure_reason": "tests_failed",
+  "modified_files": [
+    "src/order_processor.py",
+    "src/pricing.py"
+  ],
+  "config_snapshot": {
+    "evaluation": {
+      "max_time_minutes": 5,
+      "max_tool_calls": 28,
+      "max_turns": 45,
+      "timeout_seconds": 120,
+      "verification_timeout_seconds": 120
+    },
+    "sampling": {
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "max_output_tokens": 4096,
+      "thinking_config": {
+        "thinking_budget": 3072,
+        "include_thoughts": true
+      }
+    },
+    "system_prompt_words": 192
+  }
+}

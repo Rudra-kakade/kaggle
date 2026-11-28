@@ -1,0 +1,257 @@
+{
+  "total_iterations": 4,
+  "best_iteration": 4,
+  "best_profile": "adapted_iter_4",
+  "best_score": 71.43,
+  "best_passed": false,
+  "iterations": [
+    {
+      "iteration": 1,
+      "profile_name": "baseline_4b",
+      "profile": {
+        "name": "baseline_4b",
+        "sampling": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "max_output_tokens": 4096,
+          "thinking_config": {
+            "thinking_budget": 2048,
+            "include_thoughts": true
+          }
+        },
+        "evaluation": {
+          "max_time_minutes": 5,
+          "max_tool_calls": 28,
+          "max_turns": 45,
+          "timeout_seconds": 120,
+          "verification_timeout_seconds": 120
+        },
+        "prompt_suffix": ""
+      },
+      "score": 57.14,
+      "result": {
+        "passed": false,
+        "tests_passed": 4,
+        "tests_failed": 3,
+        "tests_total": 7,
+        "test_files_modified": false,
+        "submitted": false,
+        "turns": 11,
+        "tool_calls": 11,
+        "edit_failures": 0,
+        "elapsed_seconds": 410.17,
+        "failure_reason": "tests_failed",
+        "modified_files": [
+          "src/order_processor.py",
+          "src/pricing.py"
+        ],
+        "config_snapshot": {
+          "evaluation": {
+            "max_time_minutes": 5,
+            "max_tool_calls": 28,
+            "max_turns": 45,
+            "timeout_seconds": 120,
+            "verification_timeout_seconds": 120
+          },
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 4096,
+            "thinking_config": {
+              "thinking_budget": 2048,
+              "include_thoughts": true
+            }
+          },
+          "system_prompt_words": 192
+        }
+      },
+      "config_dir": "C:\\Users\\Rudra\\.gemini\\antigravity\\worktrees\\kaggle\\iterative_agent_testing_scripts\\4b_eval\\results\\iter_001\\configs"
+    },
+    {
+      "iteration": 2,
+      "profile_name": "adapted_iter_2",
+      "profile": {
+        "name": "adapted_iter_2",
+        "sampling": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "max_output_tokens": 4096,
+          "thinking_config": {
+            "thinking_budget": 3072,
+            "include_thoughts": true
+          }
+        },
+        "evaluation": {
+          "max_time_minutes": 5,
+          "max_tool_calls": 28,
+          "max_turns": 45,
+          "timeout_seconds": 120,
+          "verification_timeout_seconds": 120
+        },
+        "prompt_suffix": ""
+      },
+      "score": 42.86,
+      "result": {
+        "passed": false,
+        "tests_passed": 3,
+        "tests_failed": 4,
+        "tests_total": 7,
+        "test_files_modified": false,
+        "submitted": false,
+        "turns": 8,
+        "tool_calls": 9,
+        "edit_failures": 0,
+        "elapsed_seconds": 338.04,
+        "failure_reason": "tests_failed",
+        "modified_files": [
+          "src/order_processor.py",
+          "src/pricing.py"
+        ],
+        "config_snapshot": {
+          "evaluation": {
+            "max_time_minutes": 5,
+            "max_tool_calls": 28,
+            "max_turns": 45,
+            "timeout_seconds": 120,
+            "verification_timeout_seconds": 120
+          },
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 4096,
+            "thinking_config": {
+              "thinking_budget": 3072,
+              "include_thoughts": true
+            }
+          },
+          "system_prompt_words": 192
+        }
+      },
+      "config_dir": "C:\\Users\\Rudra\\.gemini\\antigravity\\worktrees\\kaggle\\iterative_agent_testing_scripts\\4b_eval\\results\\iter_002\\configs"
+    },
+    {
+      "iteration": 3,
+      "profile_name": "adapted_iter_3",
+      "profile": {
+        "name": "adapted_iter_3",
+        "sampling": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "max_output_tokens": 4096,
+          "thinking_config": {
+            "thinking_budget": 4096,
+            "include_thoughts": true
+          }
+        },
+        "evaluation": {
+          "max_time_minutes": 5,
+          "max_tool_calls": 28,
+          "max_turns": 45,
+          "timeout_seconds": 120,
+          "verification_timeout_seconds": 120
+        },
+        "prompt_suffix": ""
+      },
+      "score": 57.14,
+      "result": {
+        "passed": false,
+        "tests_passed": 4,
+        "tests_failed": 3,
+        "tests_total": 7,
+        "test_files_modified": false,
+        "submitted": false,
+        "turns": 12,
+        "tool_calls": 12,
+        "edit_failures": 0,
+        "elapsed_seconds": 365.46,
+        "failure_reason": "tests_failed",
+        "modified_files": [
+          "src/order_processor.py",
+          "src/pricing.py"
+        ],
+        "config_snapshot": {
+          "evaluation": {
+            "max_time_minutes": 5,
+            "max_tool_calls": 28,
+            "max_turns": 45,
+            "timeout_seconds": 120,
+            "verification_timeout_seconds": 120
+          },
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 4096,
+            "thinking_config": {
+              "thinking_budget": 4096,
+              "include_thoughts": true
+            }
+          },
+          "system_prompt_words": 192
+        }
+      },
+      "config_dir": "C:\\Users\\Rudra\\.gemini\\antigravity\\worktrees\\kaggle\\iterative_agent_testing_scripts\\4b_eval\\results\\iter_003\\configs"
+    },
+    {
+      "iteration": 4,
+      "profile_name": "adapted_iter_4",
+      "profile": {
+        "name": "adapted_iter_4",
+        "sampling": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "max_output_tokens": 4096,
+          "thinking_config": {
+            "thinking_budget": 4096,
+            "include_thoughts": true
+          }
+        },
+        "evaluation": {
+          "max_time_minutes": 5,
+          "max_tool_calls": 28,
+          "max_turns": 45,
+          "timeout_seconds": 120,
+          "verification_timeout_seconds": 120
+        },
+        "prompt_suffix": ""
+      },
+      "score": 71.43,
+      "result": {
+        "passed": false,
+        "tests_passed": 5,
+        "tests_failed": 2,
+        "tests_total": 7,
+        "test_files_modified": false,
+        "submitted": false,
+        "turns": 13,
+        "tool_calls": 13,
+        "edit_failures": 0,
+        "elapsed_seconds": 301.06,
+        "failure_reason": "tests_failed",
+        "modified_files": [
+          "src/order_processor.py",
+          "src/pricing.py"
+        ],
+        "config_snapshot": {
+          "evaluation": {
+            "max_time_minutes": 5,
+            "max_tool_calls": 28,
+            "max_turns": 45,
+            "timeout_seconds": 120,
+            "verification_timeout_seconds": 120
+          },
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 4096,
+            "thinking_config": {
+              "thinking_budget": 4096,
+              "include_thoughts": true
+            }
+          },
+          "system_prompt_words": 192
+        }
+      },
+      "config_dir": "C:\\Users\\Rudra\\.gemini\\antigravity\\worktrees\\kaggle\\iterative_agent_testing_scripts\\4b_eval\\results\\iter_004\\configs"
+    }
+  ]
+}

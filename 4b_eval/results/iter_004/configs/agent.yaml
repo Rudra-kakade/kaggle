@@ -1,0 +1,23 @@
+# ============================================================================
+# Gemma 4 E4B SWE Agent — Separate 4B Configuration
+# Note: Kept completely separate from the root 31B configuration.
+# ============================================================================
+
+name: gemma-4-e4b-it-qat-w4a16-ct_swe_agent
+model: gemma-4-e4b-it-qat-w4a16-ct
+
+description: >
+  Autonomous SWE agent tuned specifically for 4B parameter models.
+  Kept separate from 31B configs.
+
+instruction: !include system.md
+
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+
+generate_content_config: !include sampling.yaml
